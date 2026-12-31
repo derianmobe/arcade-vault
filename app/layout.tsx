@@ -10,6 +10,8 @@ const pressStart = Press_Start_2P({
   variable: "--font-press-start",
   weight: "400",
   subsets: ["latin", "latin-ext"],
+  // Same as below: the scaled fallback would draw ♥ ▾ ▸ far off size.
+  adjustFontFallback: false,
 });
 
 // No adjusted fallback on the mono fonts: it would sit ahead of the next

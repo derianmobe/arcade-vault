@@ -43,8 +43,15 @@ export function NavView({ pathname }: { pathname: string }) {
           <span>CRÉDITOS · 03</span>
         </div>
         {user ? (
-          <button className="btn ghost auth-btn" onClick={signOut}>
-            {user.name} ▾
+          <button
+            className="btn ghost auth-btn max-[520px]:ml-0 max-[520px]:px-2.5"
+            onClick={signOut}
+          >
+            {/* Long names are cut on narrow screens to avoid overflow. */}
+            <span className="max-[520px]:max-w-14 max-[520px]:truncate">
+              {user.name}
+            </span>
+            ▾
           </button>
         ) : (
           // Very narrow screens have no room for it; the mobile menu has it.

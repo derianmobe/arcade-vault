@@ -5,6 +5,10 @@ import { seededScores } from "@/lib/scores";
 
 const PODIUM = ["top1", "top2", "top3"];
 
+// The whole page depends on the id, so navigation waits for it instead of
+// showing a shared shell. This also keeps a real 404 for unknown ids.
+export const instant = false;
+
 export function generateStaticParams() {
   return GAMES.map((g) => ({ id: g.id }));
 }
