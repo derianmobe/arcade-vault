@@ -2,15 +2,19 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-// A section that fades in the first time it scrolls into view.
+// A block that fades in the first time it scrolls into view.
 export function Reveal({
+  as: Tag = "section",
   className,
   children,
+  "aria-hidden": ariaHidden,
 }: {
+  as?: "section" | "div";
   className: string;
   children: ReactNode;
+  "aria-hidden"?: boolean;
 }) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -28,8 +32,8 @@ export function Reveal({
   }, []);
 
   return (
-    <section ref={ref} className={`${className} reveal`}>
+    <Tag ref={ref} className={`${className} reveal`} aria-hidden={ariaHidden}>
       {children}
-    </section>
+    </Tag>
   );
 }

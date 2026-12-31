@@ -19,6 +19,7 @@ export function NavView({ pathname }: { pathname: string }) {
   const libraryClass =
     pathname === "/games" || pathname.startsWith("/games/") ? "active" : "";
   const hallClass = pathname === "/hall-of-fame" ? "active" : "";
+  const aboutClass = pathname === "/about" ? "active" : "";
   const authClass = pathname === "/auth" ? "active" : "";
 
   return (
@@ -40,8 +41,9 @@ export function NavView({ pathname }: { pathname: string }) {
           <Link href="/hall-of-fame" className={hallClass}>
             Salón de la Fama
           </Link>
-          {/* No page yet: shown, but not a link. */}
-          <span aria-disabled="true">Acerca de</span>
+          <Link href="/about" className={aboutClass}>
+            Acerca de
+          </Link>
         </div>
         <div className="spacer" />
         <div className="coin-counter">
@@ -93,7 +95,9 @@ export function NavView({ pathname }: { pathname: string }) {
         <Link href="/hall-of-fame" className={hallClass} onClick={close}>
           Salón de la Fama
         </Link>
-        <span aria-disabled="true">Acerca de</span>
+        <Link href="/about" className={aboutClass} onClick={close}>
+          Acerca de
+        </Link>
         <Link href="/auth" className={authClass} onClick={close}>
           {user ? "Cuenta" : "Iniciar Sesión"}
         </Link>
