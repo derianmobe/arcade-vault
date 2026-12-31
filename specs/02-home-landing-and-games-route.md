@@ -1,6 +1,6 @@
 # SPEC 02 — Home de presentación y ruta `/games`
 
-> **Status:** Aprovado
+> **Status:** Implemented
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-31
 > **Objective:** Poner en `/` la landing de `references/templates/home-about/` y mover la biblioteca de juegos a `/games`.
@@ -86,28 +86,28 @@ Condiciones de la landing:
 
 **Rutas y navegación**
 
-- [ ] `/` muestra la landing y `/games` la biblioteca con los 8 juegos, entrando directamente por URL.
-- [ ] En `/games`, la búsqueda, los filtros y "NO HAY RESULTADOS" funcionan como antes.
-- [ ] El nav muestra Inicio, Biblioteca, Salón de la Fama y Acerca de, en escritorio y en el menú móvil.
-- [ ] El enlace activo coincide con la tabla de rutas.
-- [ ] "Acerca de" se ve atenuado, no responde al clic ni recibe foco, y tiene `aria-disabled="true"`.
-- [ ] Cada enlace y redirección lleva al destino de la tabla.
+- [x] `/` muestra la landing y `/games` la biblioteca con los 8 juegos, entrando directamente por URL.
+- [x] En `/games`, la búsqueda, los filtros y "NO HAY RESULTADOS" funcionan como antes.
+- [x] El nav muestra Inicio, Biblioteca, Salón de la Fama y Acerca de, en escritorio y en el menú móvil.
+- [x] El enlace activo coincide con la tabla de rutas.
+- [x] "Acerca de" se ve atenuado, no responde al clic ni recibe foco, y tiene `aria-disabled="true"`.
+- [x] Cada enlace y redirección lleva al destino de la tabla.
 
 **Landing**
 
-- [ ] Se ven las siete secciones en el orden de la plantilla.
-- [ ] "JUEGOS DISPONIBLES AHORA" muestra los 6 primeros juegos.
-- [ ] Las secciones aparecen al hacer scroll, también al volver a `/` desde otra ruta.
-- [ ] Con `prefers-reduced-motion`, todo el contenido es visible y sin animaciones.
+- [x] Se ven las siete secciones en el orden de la plantilla.
+- [x] "JUEGOS DISPONIBLES AHORA" muestra los 6 primeros juegos.
+- [x] Las secciones aparecen al hacer scroll, también al volver a `/` desde otra ruta.
+- [x] Con `prefers-reduced-motion`, todo el contenido es visible y sin animaciones.
 
 **Calidad**
 
-- [ ] `npm run lint` termina sin errores.
-- [ ] `npx next typegen && npx tsc --noEmit` termina sin errores.
-- [ ] `npm run build` termina sin errores.
-- [ ] La consola del navegador no muestra errores ni avisos de hidratación.
-- [ ] La landing coincide con la plantilla a 1280 px y 375 px.
-- [ ] El nav no se desborda a 375 px ni entre 720 px y 1280 px.
+- [x] `npm run lint` termina sin errores.
+- [x] `npx next typegen && npx tsc --noEmit` termina sin errores.
+- [x] `npm run build` termina sin errores.
+- [x] La consola del navegador no muestra errores ni avisos de hidratación.
+- [x] La landing coincide con la plantilla a 1280 px y 375 px.
+- [x] El nav no se desborda a 375 px ni entre 720 px y 1280 px.
 
 ---
 
