@@ -1,3 +1,4 @@
+import { ContactForm } from "@/components/contact-form";
 import { Reveal } from "@/components/reveal";
 
 type HighlightKind = "heart" | "browser" | "plant";
@@ -128,6 +129,8 @@ export function About() {
               </div>
             </div>
           </div>
+
+          <ContactForm />
         </div>
       </Reveal>
     </div>
