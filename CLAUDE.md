@@ -33,6 +33,10 @@ npx next typegen && npx tsc --noEmit   # type check; typegen creates PageProps/L
 
 No test framework is configured, so there is no test command.
 
+## Skills
+
+Use always /frontend-design for designing user interfaces.
+
 ## Architecture
 
 Next.js 16 App Router, React 19, TypeScript strict. Code lives in `app/` at the repo root (no `src/`), and `@/*` resolves from the root.
