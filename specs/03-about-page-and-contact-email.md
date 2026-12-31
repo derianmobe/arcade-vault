@@ -1,6 +1,6 @@
 # SPEC 03 — Página "Acerca de" y envío del formulario de contacto
 
-> **Status:** Aprovado
+> **Status:** Implemented
 > **Depends on:** SPEC 02
 > **Date:** 2026-12-31
 > **Objective:** Crear `/about` igual que `about.jsx` de `references/templates/home-about/`, con un formulario de contacto que envía un correo real mediante Resend.
@@ -110,31 +110,31 @@ Condiciones:
 
 **Página y navegación**
 
-- [ ] `/about` carga entrando directamente por URL.
-- [ ] La página coincide con la plantilla a 1280 px y 375 px.
-- [ ] El divisor y la sección de contacto aparecen al hacer scroll, también al volver a `/about` desde otra ruta.
-- [ ] Con `prefers-reduced-motion`, todo el contenido es visible y sin animaciones.
-- [ ] "Acerca de" navega a `/about` y se marca como activo, en escritorio y en el menú móvil.
+- [x] `/about` carga entrando directamente por URL.
+- [x] La página coincide con la plantilla a 1280 px y 375 px.
+- [x] El divisor y la sección de contacto aparecen al hacer scroll, también al volver a `/about` desde otra ruta.
+- [x] Con `prefers-reduced-motion`, todo el contenido es visible y sin animaciones.
+- [x] "Acerca de" navega a `/about` y se marca como activo, en escritorio y en el menú móvil.
 
 **Formulario**
 
-- [ ] Con algún campo vacío o solo con espacios, el formulario tiembla y no se envía nada.
-- [ ] Un correo con formato inválido no se envía.
-- [ ] Los campos no aceptan más de 80, 254 y 2000 caracteres, y el servidor rechaza lo que los supere.
-- [ ] Durante el envío, el botón está deshabilitado y muestra "ENVIANDO…".
-- [ ] Un envío válido llega a `CONTACT_TO_EMAIL` con el asunto, el cuerpo y el Reply-To de la tabla.
-- [ ] Tras un envío correcto se ve la terminal de éxito, y "ENVIAR OTRO MENSAJE" deja el formulario vacío.
-- [ ] Con una `RESEND_API_KEY` inválida o ausente se ve la terminal de error, y "REINTENTAR" conserva lo escrito.
-- [ ] Con el honeypot relleno se ve éxito y no llega ningún correo.
-- [ ] La clave de API no aparece en el JavaScript que recibe el navegador.
+- [x] Con algún campo vacío o solo con espacios, el formulario tiembla y no se envía nada.
+- [x] Un correo con formato inválido no se envía.
+- [x] Los campos no aceptan más de 80, 254 y 2000 caracteres, y el servidor rechaza lo que los supere.
+- [x] Durante el envío, el botón está deshabilitado y muestra "ENVIANDO…".
+- [x] Un envío válido llega a `CONTACT_TO_EMAIL` con el asunto, el cuerpo y el Reply-To de la tabla.
+- [x] Tras un envío correcto se ve la terminal de éxito, y "ENVIAR OTRO MENSAJE" deja el formulario vacío.
+- [x] Con una `RESEND_API_KEY` inválida o ausente se ve la terminal de error, y "REINTENTAR" conserva lo escrito.
+- [x] Con el honeypot relleno se ve éxito y no llega ningún correo.
+- [x] La clave de API no aparece en el JavaScript que recibe el navegador.
 
 **Calidad**
 
-- [ ] `npm run lint` termina sin errores.
-- [ ] `npx next typegen && npx tsc --noEmit` termina sin errores.
-- [ ] `npm run build` termina sin errores, también sin variables de entorno.
-- [ ] La consola del navegador no muestra errores ni avisos de hidratación.
-- [ ] `.env.example` está en el repositorio y ningún archivo con la clave real lo está.
+- [x] `npm run lint` termina sin errores.
+- [x] `npx next typegen && npx tsc --noEmit` termina sin errores.
+- [x] `npm run build` termina sin errores, también sin variables de entorno.
+- [x] La consola del navegador no muestra errores ni avisos de hidratación.
+- [x] `.env.example` está en el repositorio y ningún archivo con la clave real lo está.
 
 ---
 

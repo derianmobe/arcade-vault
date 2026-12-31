@@ -1312,6 +1312,11 @@
   .term-body .dim { color: var(--ink-dim); }
   .term-body .success { margin-top: 12px; color: var(--green); text-shadow: 0 0 6px rgba(0,255,136,0.45); font-weight: 700; white-space: pre-wrap; }
   .term-body .caret { animation: blink 1s steps(1) infinite; }
+  /* Sending and failure states: not in the template. */
+  .contact-form .btn:disabled { opacity: 0.6; cursor: wait; }
+  .terminal-success.failed { border-color: var(--magenta); box-shadow: 0 0 22px rgba(255,0,110,0.25); }
+  .terminal-success.failed .line:not(.dim) { color: var(--magenta); }
+  .terminal-success.failed .success { text-shadow: 0 0 6px rgba(255,0,110,0.45); }
 
   /* Sections start hidden only if a script can reveal them and motion is allowed. */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
