@@ -47,7 +47,8 @@ export function NavView({ pathname }: { pathname: string }) {
             {user.name} ▾
           </button>
         ) : (
-          <Link href="/acceso" className="btn auth-btn">
+          // Very narrow screens have no room for it; the mobile menu has it.
+          <Link href="/acceso" className="btn auth-btn max-[420px]:hidden">
             Iniciar Sesión
           </Link>
         )}

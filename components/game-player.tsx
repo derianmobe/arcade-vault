@@ -5,34 +5,46 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { useSession } from "@/components/session-provider";
 import type { Game } from "@/lib/games";
 
-const INITIAL_RUN = { score: 0, level: 1 };
 const LIVES = 3;
+const POINTS_PER_LEVEL = 2500;
 
 // Simulated match: there is no real game behind this screen yet.
 export function GamePlayer({ game }: { game: Game }) {
   const { user } = useSession();
-  const [run, setRun] = useState(INITIAL_RUN);
+  const [score, setScore] = useState(0);
   const [paused, setPaused] = useState(false);
   const [over, setOver] = useState(false);
+  const [saved, setSaved] = useState(false);
+  // What the player typed over the default name, if anything.
+  const [typedName, setTypedName] = useState<string | null>(null);
+
+  const name = typedName ?? user?.name ?? "INVITADO";
+  const level = 1 + Math.floor(score / POINTS_PER_LEVEL);
 
   useEffect(() => {
     if (over || paused) return;
     const timer = setInterval(() => {
       const points = Math.floor(10 + Math.random() * 90);
-      setRun(({ score, level }) => {
-        const next = score + points;
-        return { score: next, level: next % 2500 < 100 ? level + 1 : level };
-      });
+      setScore((s) => s + points);
     }, 220);
     return () => clearInterval(timer);
   }, [over, paused]);
 
+  const restart = () => {
+    setScore(0);
+    setPaused(false);
+    setOver(false);
+    setSaved(false);
+  };
+
   // A hidden route keeps its state, so start over when the player leaves.
   useLayoutEffect(() => {
     return () => {
-      setRun(INITIAL_RUN);
+      setScore(0);
       setPaused(false);
       setOver(false);
+      setSaved(false);
+      setTypedName(null);
     };
   }, []);
 
@@ -42,11 +54,11 @@ export function GamePlayer({ game }: { game: Game }) {
         <div className="flex flex-wrap gap-6">
           <div className="hud-stat">
             <div className="l">Jugador</div>
-            <div className="v text-ink">{user?.name ?? "INVITADO"}</div>
+            <div className="v text-ink">{name}</div>
           </div>
           <div className="hud-stat">
             <div className="l">Puntuación</div>
-            <div className="v">{run.score.toLocaleString("es-ES")}</div>
+            <div className="v">{score.toLocaleString("es-ES")}</div>
           </div>
           <div className="hud-stat lives">
             <div className="l">Vidas</div>
@@ -54,7 +66,7 @@ export function GamePlayer({ game }: { game: Game }) {
           </div>
           <div className="hud-stat level">
             <div className="l">Nivel</div>
-            <div className="v">{String(run.level).padStart(2, "0")}</div>
+            <div className="v">{String(level).padStart(2, "0")}</div>
           </div>
         </div>
         <div className="hud-actions">
@@ -98,6 +110,47 @@ export function GamePlayer({ game }: { game: Game }) {
           <span>CARGA · 1MB</span>
         </div>
       </div>
+
+      {over && (
+        <div className="modal-bd">
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="game-over-title"
+          >
+            <h2 id="game-over-title">FIN DEL JUEGO</h2>
+            <div className="final-label">PUNTUACIÓN FINAL</div>
+            <div className="final">{score.toLocaleString("es-ES")}</div>
+            {saved ? (
+              <div className="toast-saved">▸ PUNTUACIÓN GUARDADA_</div>
+            ) : (
+              <div className="input-row">
+                <input
+                  value={name}
+                  onChange={(e) =>
+                    setTypedName(e.target.value.toUpperCase().slice(0, 10))
+                  }
+                  placeholder="TUS INICIALES"
+                  aria-label="Tus iniciales"
+                />
+                {/* Visual only: scores are not stored yet. */}
+                <button className="btn yellow" onClick={() => setSaved(true)}>
+                  GUARDAR PUNTUACIÓN
+                </button>
+              </div>
+            )}
+            <div className="actions">
+              <button className="btn" onClick={restart}>
+                JUGAR DE NUEVO
+              </button>
+              <Link href="/" className="btn magenta">
+                VOLVER AL VAULT
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
