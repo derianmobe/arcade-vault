@@ -15,8 +15,9 @@ export function NavView({ pathname }: { pathname: string }) {
   const { user, signOut } = useSession();
   const close = () => setOpen(false);
 
+  const homeClass = pathname === "/" ? "active" : "";
   const libraryClass =
-    pathname === "/" || pathname.startsWith("/games/") ? "active" : "";
+    pathname === "/games" || pathname.startsWith("/games/") ? "active" : "";
   const hallClass = pathname === "/hall-of-fame" ? "active" : "";
   const authClass = pathname === "/auth" ? "active" : "";
 
@@ -30,12 +31,17 @@ export function NavView({ pathname }: { pathname: string }) {
           </div>
         </Link>
         <div className="links">
-          <Link href="/" className={libraryClass}>
+          <Link href="/" className={homeClass}>
+            Inicio
+          </Link>
+          <Link href="/games" className={libraryClass}>
             Biblioteca
           </Link>
           <Link href="/hall-of-fame" className={hallClass}>
             Salón de la Fama
           </Link>
+          {/* No page yet: shown, but not a link. */}
+          <span aria-disabled="true">Acerca de</span>
         </div>
         <div className="spacer" />
         <div className="coin-counter">
@@ -78,12 +84,16 @@ export function NavView({ pathname }: { pathname: string }) {
         inert={!open}
       >
         <div className="mb-4 font-pixel text-[11px] neon-cyan">MENÚ</div>
-        <Link href="/" className={libraryClass} onClick={close}>
+        <Link href="/" className={homeClass} onClick={close}>
+          Inicio
+        </Link>
+        <Link href="/games" className={libraryClass} onClick={close}>
           Biblioteca
         </Link>
         <Link href="/hall-of-fame" className={hallClass} onClick={close}>
           Salón de la Fama
         </Link>
+        <span aria-disabled="true">Acerca de</span>
         <Link href="/auth" className={authClass} onClick={close}>
           {user ? "Cuenta" : "Iniciar Sesión"}
         </Link>
