@@ -24,7 +24,7 @@ function resetTilt(e: MouseEvent<HTMLAnchorElement>) {
 export function GameCard({ game }: { game: Game }) {
   return (
     <Link
-      href={`/juegos/${game.id}`}
+      href={`/games/${game.id}`}
       className="card"
       onMouseMove={tilt}
       onMouseLeave={resetTilt}

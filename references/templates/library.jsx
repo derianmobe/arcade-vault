@@ -1,4 +1,4 @@
-// ===== biblioteca.jsx =====
+// ===== library.jsx =====
 const { useState: useStateB, useMemo: useMemoB } = React;
 
 function GameCard({ game, onSelect }) {
@@ -75,7 +75,7 @@ function Library({ navigate }) {
 
       <div className="av-grid">
         {filtered.map(g => (
-          <GameCard key={g.id} game={g} onSelect={(game) => navigate({ name: "detalle", id: game.id })} />
+          <GameCard key={g.id} game={g} onSelect={(game) => navigate({ name: "detail", id: game.id })} />
         ))}
         {filtered.length === 0 && (
           <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: 80, color: "var(--ink-faint)" }}>

@@ -12,7 +12,7 @@ export function generateStaticParams() {
 
 export default async function PlayPage({
   params,
-}: PageProps<"/juegos/[id]/jugar">) {
+}: PageProps<"/games/[id]/play">) {
   const { id } = await params;
   const game = GAMES.find((g) => g.id === id);
   if (!game) notFound();

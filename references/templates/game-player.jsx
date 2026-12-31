@@ -1,4 +1,4 @@
-// ===== reproductor.jsx =====
+// ===== game-player.jsx =====
 const { useState: useStateP, useEffect: useEffectP } = React;
 
 function GamePlayer({ id, user, navigate, onSaveScore }) {
@@ -36,7 +36,7 @@ function GamePlayer({ id, user, navigate, onSaveScore }) {
         <div className="hud-actions">
           <button className="btn yellow" onClick={() => setPaused(p => !p)}>{paused ? "REANUDAR" : "PAUSA"}</button>
           <button className="btn magenta" onClick={endGame}>FIN</button>
-          <button className="btn ghost" onClick={() => navigate({ name: "detalle", id: game.id })}>SALIR</button>
+          <button className="btn ghost" onClick={() => navigate({ name: "detail", id: game.id })}>SALIR</button>
         </div>
       </div>
 
@@ -83,7 +83,7 @@ function GamePlayer({ id, user, navigate, onSaveScore }) {
             )}
             <div className="actions">
               <button className="btn" onClick={restart}>JUGAR DE NUEVO</button>
-              <button className="btn magenta" onClick={() => navigate({ name: "biblioteca" })}>VOLVER AL VAULT</button>
+              <button className="btn magenta" onClick={() => navigate({ name: "library" })}>VOLVER AL VAULT</button>
             </div>
           </div>
         </div>

@@ -468,8 +468,8 @@
     filter: drop-shadow(0 0 6px rgba(0,255,136,0.6));
   }
 
-  .cover-glot { background: radial-gradient(circle at 50% 50%, #1a002a, #0a0a18); }
-  .cover-glot::after {
+  .cover-muncher { background: radial-gradient(circle at 50% 50%, #1a002a, #0a0a18); }
+  .cover-muncher::after {
     content: "";
     position: absolute; inset: 0;
     background:
@@ -480,7 +480,7 @@
     clip-path: polygon(0 0, 30% 0, 30% 50%, 100% 30%, 100% 70%, 30% 50%, 30% 100%, 0 100%);
     filter: drop-shadow(0 0 8px rgba(245,255,0,0.5));
   }
-  .cover-glot::before {
+  .cover-muncher::before {
     content: "•••";
     position: absolute; left: 55%; top: 47%;
     color: var(--cyan); letter-spacing: 6px; font-size: 18px;
@@ -504,8 +504,8 @@
     filter: drop-shadow(0 0 6px rgba(0,255,136,0.6));
   }
 
-  .cover-rocas { background: radial-gradient(circle at 50% 50%, #0a0a30, #000); }
-  .cover-rocas::after {
+  .cover-asteroids { background: radial-gradient(circle at 50% 50%, #0a0a30, #000); }
+  .cover-asteroids::after {
     content: "";
     position: absolute; inset: 0;
     background:
@@ -516,15 +516,15 @@
       radial-gradient(circle at 12% 70%, var(--cyan) 0 2px, transparent 3px),
       radial-gradient(circle at 60% 20%, var(--cyan) 0 2px, transparent 3px);
   }
-  .cover-rocas::before {
+  .cover-asteroids::before {
     content: "▲";
     position: absolute; left: 48%; top: 44%;
     color: var(--yellow); font-size: 22px;
     text-shadow: 0 0 8px var(--yellow);
   }
 
-  .cover-rana { background: linear-gradient(180deg,#001f2a,#0a0a18); }
-  .cover-rana::after {
+  .cover-frog { background: linear-gradient(180deg,#001f2a,#0a0a18); }
+  .cover-frog::after {
     content: "";
     position: absolute; inset: 0;
     background:
@@ -533,8 +533,8 @@
     filter: drop-shadow(0 0 8px rgba(0,255,136,0.5));
   }
 
-  .cover-duelo { background: #0a0a18; }
-  .cover-duelo::after {
+  .cover-duel { background: #0a0a18; }
+  .cover-duel::after {
     content: "";
     position: absolute; inset: 0;
     background:

@@ -7,7 +7,7 @@ function App() {
       const h = location.hash.replace(/^#/, "");
       if (h) return JSON.parse(decodeURIComponent(h));
     } catch (e) {}
-    return { name: "biblioteca" };
+    return { name: "library" };
   });
   const [user, setUser] = useStateApp(() => {
     try { return JSON.parse(localStorage.getItem("av_user") || "null"); } catch (e) { return null; }
@@ -30,11 +30,11 @@ function App() {
   };
 
   let screen = null;
-  if (route.name === "biblioteca") screen = <Library navigate={navigate} />;
-  else if (route.name === "detalle") screen = <GameDetail id={route.id} navigate={navigate} />;
+  if (route.name === "library") screen = <Library navigate={navigate} />;
+  else if (route.name === "detail") screen = <GameDetail id={route.id} navigate={navigate} />;
   else if (route.name === "player") screen = <GamePlayer id={route.id} user={user} navigate={navigate} onSaveScore={handleSaveScore} />;
   else if (route.name === "auth") screen = <Auth navigate={navigate} onLogin={handleLogin} />;
-  else if (route.name === "salon") screen = <HallOfFame user={user} navigate={navigate} />;
+  else if (route.name === "hall-of-fame") screen = <HallOfFame user={user} navigate={navigate} />;
 
   return (
     <React.Fragment>

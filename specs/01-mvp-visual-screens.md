@@ -15,11 +15,11 @@
 
 | Ruta                 | Pantalla                      | Plantilla         |
 | -------------------- | ----------------------------- | ----------------- |
-| `/`                  | Biblioteca                    | `biblioteca.jsx`  |
-| `/juegos/[id]`       | Detalle del juego             | `detalle.jsx`     |
-| `/juegos/[id]/jugar` | Reproductor                   | `reproductor.jsx` |
-| `/acceso`            | Iniciar sesión / crear cuenta | `auth.jsx`        |
-| `/salon`             | Salón de la Fama              | `salon.jsx`       |
+| `/`                  | Biblioteca                    | `library.jsx`  |
+| `/games/[id]`       | Detalle del juego             | `game-detail.jsx`     |
+| `/games/[id]/play` | Reproductor                   | `game-player.jsx` |
+| `/auth`            | Iniciar sesión / crear cuenta | `auth.jsx`        |
+| `/hall-of-fame`             | Salón de la Fama              | `hall-of-fame.jsx`       |
 
 - Barra de navegación, menú móvil y pie de página compartidos en el layout (`nav.jsx`, `app.jsx`).
 - Datos de prueba tipados, portados de `data.jsx`.
@@ -93,11 +93,11 @@ Antes de cada paso, leer la guía correspondiente en `node_modules/next/dist/doc
 1. Crear `lib/games.ts` y `lib/scores.ts` portando `data.jsx`. Comprobar con el type check.
 2. Crear `components/session-provider.tsx`, `components/nav.tsx` y `components/footer.tsx`, y montarlos en `app/layout.tsx`. `Nav` va dentro de `<Suspense>` porque usa `usePathname`.
 3. Crear `components/library.tsx` y `components/game-card.tsx`, y sustituir el contenido de `app/page.tsx` por la biblioteca.
-4. Crear `app/juegos/[id]/page.tsx` con `generateStaticParams`, `notFound()` para ids desconocidos y la tabla de mejores puntuaciones.
-5. Crear `components/game-player.tsx` y `app/juegos/[id]/jugar/page.tsx` con HUD, pantalla CRT y partida simulada.
+4. Crear `app/games/[id]/page.tsx` con `generateStaticParams`, `notFound()` para ids desconocidos y la tabla de mejores puntuaciones.
+5. Crear `components/game-player.tsx` y `app/games/[id]/play/page.tsx` con HUD, pantalla CRT y partida simulada.
 6. Añadir a `components/game-player.tsx` el modal de fin de juego, con "guardar puntuación" solo visual y reinicio.
-7. Crear `components/auth-form.tsx` y `app/acceso/page.tsx`, conectados a la sesión en memoria.
-8. Crear `components/hall-of-fame.tsx` y `app/salon/page.tsx` con pestañas, podio, tabla y la fila "tu mejor marca".
+7. Crear `components/auth-form.tsx` y `app/auth/page.tsx`, conectados a la sesión en memoria.
+8. Crear `components/hall-of-fame.tsx` y `app/hall-of-fame/page.tsx` con pestañas, podio, tabla y la fila "tu mejor marca".
 
 Estilos, en todos los pasos:
 
@@ -111,9 +111,9 @@ Estilos, en todos los pasos:
 **Navegación**
 
 - [ ] Las cinco rutas cargan directamente por URL.
-- [ ] `/juegos/no-existe` y `/juegos/no-existe/jugar` muestran la página 404.
+- [ ] `/games/no-existe` y `/games/no-existe/play` muestran la página 404.
 - [ ] El enlace "Biblioteca" aparece activo en `/`, en el detalle y en el reproductor.
-- [ ] El enlace "Salón de la Fama" aparece activo en `/salon`.
+- [ ] El enlace "Salón de la Fama" aparece activo en `/hall-of-fame`.
 - [ ] El menú móvil se abre, y se cierra al elegir un enlace o pulsar el fondo.
 - [ ] El botón atrás del navegador vuelve a la pantalla anterior.
 
