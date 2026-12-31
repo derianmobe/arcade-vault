@@ -241,6 +241,8 @@
   /* ===== generic neon button ===== */
   .btn {
     position: relative;
+    /* Links styled as buttons must match the native button line height. */
+    line-height: normal;
     display: inline-flex;
     align-items: center;
     justify-content: center;
