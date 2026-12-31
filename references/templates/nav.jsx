@@ -3,19 +3,19 @@ const { useState } = React;
 
 function Nav({ route, navigate, user, onSignOut }) {
   const [open, setOpen] = useState(false);
-  const isActive = (name) => route.name === name || (name === "biblioteca" && route.name === "detalle") || (name === "biblioteca" && route.name === "player");
+  const isActive = (name) => route.name === name || (name === "library" && route.name === "detail") || (name === "library" && route.name === "player");
   const go = (r) => { setOpen(false); navigate(r); };
 
   return (
     <React.Fragment>
       <nav className="av-nav">
-        <div className="logo" onClick={() => go({ name: "biblioteca" })}>
+        <div className="logo" onClick={() => go({ name: "library" })}>
           <div className="logo-mark"></div>
           <div className="logo-text neon-cyan">ARCADE <span className="neon-magenta">VAULT</span></div>
         </div>
         <div className="links">
-          <a className={isActive("biblioteca") ? "active" : ""} onClick={() => go({ name: "biblioteca" })}>Biblioteca</a>
-          <a className={isActive("salon") ? "active" : ""} onClick={() => go({ name: "salon" })}>Salón de la Fama</a>
+          <a className={isActive("library") ? "active" : ""} onClick={() => go({ name: "library" })}>Biblioteca</a>
+          <a className={isActive("hall-of-fame") ? "active" : ""} onClick={() => go({ name: "hall-of-fame" })}>Salón de la Fama</a>
         </div>
         <div className="spacer"></div>
         <div className="coin-counter">
@@ -33,8 +33,8 @@ function Nav({ route, navigate, user, onSignOut }) {
       <div className={"av-mobile-backdrop" + (open ? " open" : "")} onClick={() => setOpen(false)}></div>
       <aside className={"av-mobile-panel" + (open ? " open" : "")}>
         <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>MENÚ</div>
-        <a className={isActive("biblioteca") ? "active" : ""} onClick={() => go({ name: "biblioteca" })}>Biblioteca</a>
-        <a className={isActive("salon") ? "active" : ""} onClick={() => go({ name: "salon" })}>Salón de la Fama</a>
+        <a className={isActive("library") ? "active" : ""} onClick={() => go({ name: "library" })}>Biblioteca</a>
+        <a className={isActive("hall-of-fame") ? "active" : ""} onClick={() => go({ name: "hall-of-fame" })}>Salón de la Fama</a>
         <a className={isActive("auth") ? "active" : ""} onClick={() => go({ name: "auth" })}>{user ? "Cuenta" : "Iniciar Sesión"}</a>
         <div style={{ flex: 1 }}></div>
         <div className="pixel" style={{ fontSize: 9, color: "var(--ink-faint)", letterSpacing: "0.16em" }}>CRÉDITOS · 03</div>

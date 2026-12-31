@@ -1,4 +1,4 @@
-// ===== detalle.jsx =====
+// ===== game-detail.jsx =====
 const { useMemo: useMemoD } = React;
 
 function GameDetail({ id, navigate }) {
@@ -28,7 +28,7 @@ function GameDetail({ id, navigate }) {
           </div>
           <div className="detail-actions">
             <button className="btn xl pulse" onClick={() => navigate({ name: "player", id: game.id })}>▶  JUGAR AHORA</button>
-            <button className="btn ghost lg" onClick={() => navigate({ name: "biblioteca" })}>VOLVER AL VAULT</button>
+            <button className="btn ghost lg" onClick={() => navigate({ name: "library" })}>VOLVER AL VAULT</button>
           </div>
         </div>
       </div>

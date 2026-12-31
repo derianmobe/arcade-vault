@@ -1,4 +1,4 @@
-// ===== salon.jsx =====
+// ===== hall-of-fame.jsx =====
 const { useState: useStateS, useMemo: useMemoS } = React;
 
 function HallOfFame({ user, navigate }) {
@@ -76,7 +76,7 @@ function HallOfFame({ user, navigate }) {
       </div>
 
       <div style={{ textAlign: "center", marginTop: 32 }}>
-        <button className="btn lg" onClick={() => navigate({ name: "biblioteca" })}>VOLVER A LA BIBLIOTECA</button>
+        <button className="btn lg" onClick={() => navigate({ name: "library" })}>VOLVER A LA BIBLIOTECA</button>
       </div>
     </div>
   );
